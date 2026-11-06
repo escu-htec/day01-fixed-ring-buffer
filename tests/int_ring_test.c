@@ -1,5 +1,8 @@
 #include "unity.h"
 #include "int_ring.h"
+#include <signal.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
 void setUp(void){}
 
@@ -135,6 +138,21 @@ void test_pop_and_peek_rejected_when_empty(void){
     TEST_ASSERT_EQUAL_UINT(0, int_ring_size(&ring));
 }
 
+void test_null_ring_triggers_assertion(void){
+    pid_t child_pid = fork();
+    TEST_ASSERT_NOT_EQUAL(-1, child_pid); // can create the child process
+
+    if (child_pid == 0) {
+        int_ring_init(NULL);
+        _exit(0);
+    }
+
+    int status = 0;
+    TEST_ASSERT_EQUAL_INT(child_pid, waitpid(child_pid, &status, 0));
+    TEST_ASSERT_TRUE(WIFSIGNALED(status));
+    TEST_ASSERT_EQUAL_INT(SIGABRT, WTERMSIG(status));
+}
+
 // Test 7: At least two complete wrap-around cycles
 // (Verify head and tail wrap around index boundary correctly multiple times)
 void test_at_least_two_wrap_around_cycles(void) {
@@ -207,6 +225,7 @@ int main(void){
     RUN_TEST(test_filling_buffer_exactly_to_capacity);
     RUN_TEST(test_push_rejected_when_buffer_is_full);
     RUN_TEST(test_pop_and_peek_rejected_when_empty);
+    RUN_TEST(test_null_ring_triggers_assertion);
     RUN_TEST(test_at_least_two_wrap_around_cycles);
     RUN_TEST(test_reuse_after_buffer_becomes_empty);
 

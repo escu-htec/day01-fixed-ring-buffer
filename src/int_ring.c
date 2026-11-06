@@ -1,12 +1,17 @@
 #include "int_ring.h"
+#include <assert.h>
 
 void int_ring_init(IntRing* ring){
+    assert(ring != NULL);
+
     ring->head = 0;
     ring->tail = 0;
     ring->size = 0;
 }
 
 bool int_ring_push(IntRing* ring, int value){
+    assert(ring != NULL);
+
     if (int_ring_is_full(ring)) {
         return false;
     }
@@ -18,6 +23,9 @@ bool int_ring_push(IntRing* ring, int value){
 }
 
 bool int_ring_pop(IntRing* ring, int* value){
+    assert(ring != NULL);
+    assert(value != NULL);
+
     if (int_ring_is_empty(ring)) {
         return false;
     }
@@ -29,6 +37,9 @@ bool int_ring_pop(IntRing* ring, int* value){
 }
 
 bool int_ring_peek(const IntRing* ring, int* value){
+    assert(ring != NULL);
+    assert(value != NULL);
+
     if (int_ring_is_empty(ring)) {
         return false;
     }
@@ -38,13 +49,19 @@ bool int_ring_peek(const IntRing* ring, int* value){
 }
 
 bool int_ring_is_empty(const IntRing* ring){
+    assert(ring != NULL);
+
     return int_ring_size(ring) == 0;
 }
 
 bool int_ring_is_full(const IntRing* ring){
+    assert(ring != NULL);
+
     return int_ring_size(ring) == INT_RING_CAPACITY;
 }
 
 size_t int_ring_size(const IntRing* ring){
+    assert(ring != NULL);
+
     return ring->size;
 }
