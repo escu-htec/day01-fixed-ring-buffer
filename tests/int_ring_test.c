@@ -85,6 +85,30 @@ void test_fifo_ordering_of_several_values(void){
     TEST_ASSERT_TRUE(int_ring_is_empty(&ring));
 }
 
+void test_interleaved_pushes_and_pops(void){
+    IntRing ring;
+    int value = 0;
+    int_ring_init(&ring);
+
+    TEST_ASSERT_TRUE(int_ring_push(&ring, 1));
+    TEST_ASSERT_TRUE(int_ring_push(&ring, 2));
+    TEST_ASSERT_TRUE(int_ring_push(&ring, 3));
+
+    TEST_ASSERT_TRUE(int_ring_pop(&ring, &value));
+    TEST_ASSERT_EQUAL_INT(1, value);
+
+    TEST_ASSERT_TRUE(int_ring_push(&ring, 4));
+    TEST_ASSERT_TRUE(int_ring_push(&ring, 5));
+    TEST_ASSERT_TRUE(int_ring_push(&ring, 6));
+
+    for (int expected = 2; expected <= 6; expected++) {
+        TEST_ASSERT_TRUE(int_ring_pop(&ring, &value));
+        TEST_ASSERT_EQUAL_INT(expected, value);
+    }
+
+    TEST_ASSERT_TRUE(int_ring_is_empty(&ring));
+}
+
 // Test 4: Filling the buffer exactly to capacity
 // (Check state when 8 items are stored)
 
@@ -237,6 +261,7 @@ int main(void){
     RUN_TEST(test_initialization_clears_data);
     RUN_TEST(test_one_push_one_pop);
     RUN_TEST(test_fifo_ordering_of_several_values);
+    RUN_TEST(test_interleaved_pushes_and_pops);
     RUN_TEST(test_filling_buffer_exactly_to_capacity);
     RUN_TEST(test_push_rejected_when_buffer_is_full);
     RUN_TEST(test_pop_and_peek_rejected_when_empty);
