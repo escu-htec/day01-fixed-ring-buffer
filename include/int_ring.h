@@ -21,4 +21,4 @@ bool int_ring_is_empty(const IntRing* ring);
 bool int_ring_is_full(const IntRing* ring);
 size_t int_ring_size(const IntRing* ring);
 
-#endif
+#endif // INT_RING_H
