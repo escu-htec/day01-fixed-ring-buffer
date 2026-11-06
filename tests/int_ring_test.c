@@ -26,6 +26,20 @@ void test_newly_initialized_buffer(void){
     
 }
 
+void test_initialization_clears_data(void){
+    IntRing ring;
+
+    for (size_t item_index = 0; item_index < INT_RING_CAPACITY; item_index++) {
+        ring.data[item_index] = -1;
+    }
+
+    int_ring_init(&ring);
+
+    for (size_t item_index = 0; item_index < INT_RING_CAPACITY; item_index++) {
+        TEST_ASSERT_EQUAL_INT(0, ring.data[item_index]);
+    }
+}
+
 
 // Test 2: One push and one pop
 // (Check value returned and buffer state changes)
@@ -220,6 +234,7 @@ int main(void){
     UNITY_BEGIN();
 
     RUN_TEST(test_newly_initialized_buffer);
+    RUN_TEST(test_initialization_clears_data);
     RUN_TEST(test_one_push_one_pop);
     RUN_TEST(test_fifo_ordering_of_several_values);
     RUN_TEST(test_filling_buffer_exactly_to_capacity);

@@ -7,6 +7,10 @@ void int_ring_init(IntRing* ring){
     ring->head = 0;
     ring->tail = 0;
     ring->size = 0;
+
+    for (size_t i = 0 ; i < INT_RING_CAPACITY; i++){
+        ring->data[i] = 0;
+    }
 }
 
 bool int_ring_push(IntRing* ring, int value){
